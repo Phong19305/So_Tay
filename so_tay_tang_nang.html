@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Góc Nhỏ Của Chúng Mình 🎀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fff5f7;
+            --box-bg: #ffffff;
+            --primary-pink: #ffb7c5;
+            --hot-pink: #ff748c;
+            --text-color: #6d5d60;
+            --border-color: #ffe4e8;
+            --accent-blue: #a2d2ff;
+        }
+
+        * { box-sizing: border-box; font-family: 'Nunito', sans-serif; }
+
+        body { 
+            background-color: var(--bg-color); 
+            background-image: radial-gradient(#ffd1dc 1px, transparent 1px);
+            background-size: 25px 25px;
+            color: var(--text-color); 
+            margin: 0; padding: 15px;
+            display: flex; justify-content: center;
+        }
+
+        .main-container { width: 100%; max-width: 1300px; }
+
+        header { text-align: center; margin-bottom: 25px; }
+        h1 { color: var(--hot-pink); font-size: 2.2rem; margin: 0; text-shadow: 2px 2px 0 white; }
+        .date-display { color: var(--primary-pink); font-weight: 800; font-size: 1.1rem; }
+
+        /* BỐ CỤC 3 CỘT NGANG */
+        .content-layout {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        /* Responsive cho điện thoại */
+        @media (max-width: 1100px) {
+            .content-layout { flex-direction: column; }
+        }
+
+        .card {
+            background: var(--box-bg);
+            border-radius: 30px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(255, 182, 197, 0.2);
+            border: 2px dashed var(--primary-pink);
+            flex: 1;
+            width: 100%;
+        }
+
+        h2 { 
+            color: var(--hot-pink); font-size: 1.4rem; text-align: center;
+            margin-top: 0; padding-bottom: 10px; border-bottom: 2px solid var(--border-color);
+        }
+
+        /* 1. THÓI QUEN */
+        .progress-box {
+            background: var(--border-color); height: 25px; border-radius: 15px;
+            margin: 15px 0; overflow: hidden; position: relative;
+        }
+        .progress-bar {
+            height: 100%; width: 0%; background: linear-gradient(90deg, #ffafbd, #ffc3a0);
+            transition: width 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 0.8rem;
+        }
+
+        .habit-item {
+            display: flex; align-items: center; background: #fff9fa;
+            margin-bottom: 10px; padding: 12px; border-radius: 15px; cursor: pointer;
+            transition: transform 0.2s; border: 1px solid transparent;
+        }
+        .habit-item:hover { transform: scale(1.02); border-color: var(--primary-pink); }
+        .habit-item input { width: 22px; height: 22px; margin-right: 12px; accent-color: var(--hot-pink); cursor: pointer; }
+        .habit-item input:checked + span { text-decoration: line-through; color: #bbb; }
+
+        /* 2. LỊCH HỌC */
+        .table-wrap { overflow-x: auto; border-radius: 15px; }
+        table { width: 100%; border-collapse: collapse; min-width: 450px; }
+        th, td { padding: 10px; border: 1px solid var(--border-color); text-align: center; }
+        th { background: var(--primary-pink); color: white; font-size: 0.9rem; }
+        .cell-check { transform: scale(1.4); accent-color: var(--hot-pink); cursor: pointer; }
+        .td-checked { background-color: #fff0f3; }
+
+        /* 3. HẸN HÒ */
+        .note-input-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; }
+        input[type="text"] {
+            padding: 10px; border: 2px solid var(--border-color); border-radius: 12px; outline: none;
+        }
+        input[type="text"]:focus { border-color: var(--primary-pink); }
+        .btn-add {
+            background: var(--hot-pink); color: white; border: none; padding: 10px;
+            border-radius: 12px; font-weight: 800; cursor: pointer; transition: 0.3s;
+        }
+        .btn-add:hover { background: #ff4f6d; transform: translateY(-2px); }
+
+        .note-list { list-style: none; padding: 0; margin: 0; }
+        .note-item {
+            background: #fff9fa; padding: 12px; border-radius: 15px; margin-bottom: 10px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-left: 5px solid var(--hot-pink); animation: fadeIn 0.4s ease;
+        }
+        .note-info b { color: var(--hot-pink); display: block; }
+        .btn-del { background: none; border: none; color: #ffbcbc; cursor: pointer; font-size: 1.2rem; }
+        .btn-del:hover { color: var(--hot-pink); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <header>
+        <h1>🎀 Góc Nhỏ Của Chúng Mình 🎀</h1>
+        <div class="date-display" id="todayText">Ngày ... tháng ... năm ...</div>
+    </header>
+
+    <div class="content-layout">
+        
+        <div class="card">
+            <h2>🌸 Thói Quen Nhỏ 🌸</h2>
+            <div class="progress-box"><div class="progress-bar" id="habitProgress">0%</div></div>
+            <div id="habitList">
+                <label class="habit-item"><input type="checkbox" id="d_water"><span>💧 Uống nước ấm & Ăn sáng</span></label>
+                <label class="habit-item"><input type="checkbox" id="d_lunch"><span>🥗 Ăn trưa ngon miệng</span></label>
+                <label class="habit-item"><input type="checkbox" id="d_dinner"><span>🌙 Ăn tối & Skincare</span></label>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📚 Lịch Học Tuần ✨</h2>
+            <p style="text-align:center; font-size:0.8rem; margin:0 0 10px 0;" id="weekInfo"></p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Thứ</th><th>Sáng</th><th>Chiều</th></tr>
+                    </thead>
+                    <tbody id="weekTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🍦 Lịch Hẹn Hò ✨</h2>
+            <div class="note-input-group">
+                <input type="text" id="placeInput" placeholder="Địa điểm (VD: Bitexco, Gò Vấp...)">
+                <input type="text" id="timeInput" placeholder="Thời gian (VD: Tối Thứ 7)">
+                <button class="btn-add" onclick="addNote()">Thêm buổi hẹn 💌</button>
+            </div>
+            <ul class="note-list" id="noteList"></ul>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const now = new Date();
+    const todayStr = now.toLocaleDateString('en-CA');
+    document.getElementById('todayText').innerText = `Hôm nay: ${now.toLocaleDateString('vi-VN')}`;
+
+    function getMonday(d) {
+        let day = d.getDay(), diff = d.getDate() - day + (day == 0 ? -6 : 1);
+        return new Date(d.setDate(diff));
+    }
+    const monday = getMonday(new Date(now));
+    const mondayStr = monday.toLocaleDateString('en-CA');
+
+    // --- 1. LOGIC THÓI QUEN ---
+    const habitCBs = document.querySelectorAll('#habitList input');
+    if (localStorage.getItem('lastDailyReset') !== todayStr) {
+        habitCBs.forEach(cb => localStorage.removeItem(cb.id));
+        localStorage.setItem('lastDailyReset', todayStr);
+    }
+    function updateHabitProgress() {
+        let checked = 0;
+        habitCBs.forEach(cb => { if(cb.checked) checked++; });
+        let percent = Math.round((checked/habitCBs.length)*100);
+        document.getElementById('habitProgress').style.width = percent + '%';
+        document.getElementById('habitProgress').innerText = percent + '% ' + (percent===100?'💖':'');
+    }
+    habitCBs.forEach(cb => {
+        if(localStorage.getItem(cb.id) === 'true') cb.checked = true;
+        cb.addEventListener('change', (e) => {
+            localStorage.setItem(e.target.id, e.target.checked);
+            updateHabitProgress();
+        });
+    });
+    updateHabitProgress();
+
+    // --- 2. LOGIC LỊCH HỌC (RESET TUẦN) ---
+    if (localStorage.getItem('lastWeeklyReset') !== mondayStr) {
+        Object.keys(localStorage).forEach(k => { if(k.includes('_morn')||k.includes('_aft')) localStorage.removeItem(k); });
+        localStorage.setItem('lastWeeklyReset', mondayStr);
+    }
+    const sun = new Date(monday); sun.setDate(monday.getDate()+6);
+    document.getElementById('weekInfo').innerText = `Tuần: ${monday.getDate()}/${monday.getMonth()+1} - ${sun.getDate()}/${sun.getMonth()+1}`;
+
+    const days = ["Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7","Chủ Nhật"];
+    const tbody = document.getElementById('weekTableBody');
+    days.forEach((dName, i) => {
+        let d = new Date(monday); d.setDate(monday.getDate() + i);
+        let dKey = d.toLocaleDateString('en-CA');
+        let row = `<tr>
+            <td><b>${dName}</b><br><small>${d.getDate()}/${d.getMonth()+1}</small></td>
+            <td id="td_${dKey}_morn"><input type="checkbox" class="cell-check" id="${dKey}_morn"></td>
+            <td id="td_${dKey}_aft"><input type="checkbox" class="cell-check" id="${dKey}_aft"></td>
+        </tr>`;
+        tbody.innerHTML += row;
+    });
+
+    days.forEach((_, i) => {
+        let d = new Date(monday); d.setDate(monday.getDate() + i);
+        let dKey = d.toLocaleDateString('en-CA');
+        ['morn', 'aft'].forEach(p => {
+            let id = `${dKey}_${p}`;
+            let cb = document.getElementById(id);
+            if(localStorage.getItem(id) === 'true') { cb.checked = true; document.getElementById('td_'+id).classList.add('td-checked'); }
+            cb.addEventListener('change', (e) => {
+                localStorage.setItem(id, e.target.checked);
+                document.getElementById('td_'+id).classList.toggle('td-checked', e.target.checked);
+            });
+        });
+    });
+
+    // --- 3. LOGIC HẸN HÒ ---
+    let notes = JSON.parse(localStorage.getItem('loveNotes')) || [
+        {p: 'Đi công viên Basol', t: 'Tối Thứ 7'},
+        {p: 'Xem phim Quận 1', t: 'Chiều Chủ Nhật'}
+    ];
+    function renderNotes() {
+        const list = document.getElementById('noteList');
+        list.innerHTML = '';
+        notes.forEach((n, index) => {
+            list.innerHTML += `<li class="note-item">
+                <div class="note-info"><b>${n.p}</b><span>🕒 ${n.t}</span></div>
+                <button class="btn-del" onclick="delNote(${index})">✕</button>
+            </li>`;
+        });
+        localStorage.setItem('loveNotes', JSON.stringify(notes));
+    }
+    window.addNote = function() {
+        const p = document.getElementById('placeInput').value;
+        const t = document.getElementById('timeInput').value;
+        if(p && t) {
+            notes.push({p, t});
+            document.getElementById('placeInput').value = '';
+            document.getElementById('timeInput').value = '';
+            renderNotes();
+        }
+    }
+    window.delNote = function(i) { notes.splice(i, 1); renderNotes(); }
+    renderNotes();
+</script>
+
+</body>
+</html>
